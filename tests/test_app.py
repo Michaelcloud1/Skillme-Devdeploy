@@ -65,6 +65,3 @@ def test_create_note_rejects_invalid_input(client, payload):
 
     assert response.status_code == 400
     assert "error" in response.get_json()
-
-def test_ci_failure_demo():
-    assert 2 + 2 == 5
