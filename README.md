@@ -215,3 +215,69 @@ The Flask application depends on the database becoming healthy before starting a
 Database credentials are loaded through environment variables.
 
 The local `.env` file is excluded from Git, while `.env.example` provides a safe configuration template for other developers.
+
+
+## Week 3: Automated Testing & CI with GitHub Actions
+
+This week, DevDeploy was upgraded with automated testing, code quality checks, and a multi-stage Docker build.
+
+### What was implemented
+
+- Added automated API tests using pytest.
+- Added input validation to reject empty and invalid notes with HTTP 400.
+- Configured Ruff for Python linting.
+- Created a GitHub Actions CI workflow.
+- Configured CI to run on every push and pull request.
+- Added automated Docker image building to the CI pipeline.
+- Converted the Dockerfile to a multi-stage build.
+
+### Running tests locally
+
+Install development dependencies:
+
+```bash
+python -m pip install -r requirements-dev.txt
+```
+
+Run automated tests:
+
+```bash
+python -m pytest -v
+```
+
+Run lint checks:
+
+```bash
+python -m ruff check .
+```
+
+### Docker
+
+Build the application image:
+
+```bash
+docker build -t devdeploy-optimized .
+```
+
+Start the application and PostgreSQL:
+
+```bash
+docker compose up -d
+```
+
+### CI Status
+
+[![DevDeploy CI](https://github.com/Michaelcloud1/Skillme-Devdeploy/actions/workflows/ci.yml/badge.svg)](https://github.com/Michaelcloud1/Skillme-Devdeploy/actions/workflows/ci.yml)
+
+### Docker Image Comparison
+
+| Build | Content size | Disk usage |
+|---|---:|---:|
+| Original single-stage | 50.1 MB | 205 MB |
+| Optimized multi-stage | 50.1 MB | 205 MB |
+
+The multi-stage build separates dependency installation from the production image. In this project, the measured image size remained the same.
+
+### Technologies
+
+Python · Flask · PostgreSQL · Docker · Docker Compose · Pytest · Ruff · GitHub Actions
